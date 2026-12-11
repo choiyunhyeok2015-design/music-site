@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101010">
+  <meta name="description" content="새로운 음악과 오늘의 플레이리스트를 발견해 보세요.">
+  <title>MUSE — 음악을 발견하다</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <aside class="sidebar" aria-label="주 메뉴">
+    <a class="brand" href="#home" aria-label="MUSE 홈"><span class="brand-mark">m</span><span>MUSE</span></a>
+    <nav class="primary-nav">
+      <a class="nav-link active" href="#home"><span class="nav-icon">⌂</span>홈</a>
+      <a class="nav-link" href="#discover"><span class="nav-icon">⌕</span>둘러보기</a>
+      <a class="nav-link" href="#library"><span class="nav-icon">▤</span>내 라이브러리</a>
+    </nav>
+    <div class="sidebar-heading">내 플레이리스트 <button class="add-button" aria-label="플레이리스트 추가">＋</button></div>
+    <a class="playlist-link" href="#made-for-you">✦ &nbsp; 오늘의 믹스</a>
+    <a class="playlist-link" href="#liked">♡ &nbsp; 좋아요 표시한 곡</a>
+    <a class="playlist-link" href="#recent">◷ &nbsp; 최근 재생</a>
+    <div class="sidebar-bottom"><span class="status-dot"></span> 지금, 당신을 위한 음악</div>
+  </aside>
+
+  <main id="home" class="main-content">
+    <header class="topbar">
+      <div class="history-buttons"><button aria-label="뒤로">‹</button><button aria-label="앞으로">›</button></div>
+      <label class="search-box"><span>⌕</span><input id="search" type="search" placeholder="아티스트, 곡, 앨범 검색" autocomplete="off"></label>
+      <button class="profile-button"><span class="avatar">Y</span><span>내 프로필</span><span class="chevron">⌄</span></button>
+    </header>
+
+    <section class="greeting" aria-labelledby="greeting-title">
+      <p class="eyebrow">THURSDAY, YOUR SOUNDTRACK</p>
+      <h1 id="greeting-title">좋은 아침이에요<span>.</span></h1>
+      <p class="greeting-copy">오늘의 기분에 꼭 맞는 사운드를 찾아보세요.</p>
+    </section>
+
+    <section class="quick-grid" aria-label="추천 플레이리스트">
+      <button class="quick-card" data-track="0"><span class="cover cover-1">☀</span><span>오늘의 믹스</span><span class="quick-play">▶</span></button>
+      <button class="quick-card" data-track="1"><span class="cover cover-2">♫</span><span>편안한 오후</span><span class="quick-play">▶</span></button>
+      <button class="quick-card" data-track="2"><span class="cover cover-3">✳</span><span>인디 발견</span><span class="quick-play">▶</span></button>
+      <button class="quick-card" data-track="3"><span class="cover cover-4">◒</span><span>집중 모드</span><span class="quick-play">▶</span></button>
+      <button class="quick-card" data-track="4"><span class="cover cover-5">☾</span><span>밤의 온도</span><span class="quick-play">▶</span></button>
+      <button class="quick-card" data-track="5"><span class="cover cover-6">〰</span><span>어쿠스틱 산책</span><span class="quick-play">▶</span></button>
+    </section>
+
+    <section class="music-section" id="discover">
+      <div class="section-heading"><div><p class="eyebrow">MADE FOR YOU</p><h2>오늘의 추천</h2></div><a href="#all">모두 보기 <span>→</span></a></div>
+      <div class="filter-row" role="group" aria-label="음악 장르 필터">
+        <button class="filter-chip selected" data-filter="all">전체</button><button class="filter-chip" data-filter="인디">인디</button><button class="filter-chip" data-filter="팝">팝</button><button class="filter-chip" data-filter="재즈">재즈</button><button class="filter-chip" data-filter="앰비언트">앰비언트</button>
+      </div>
+      <div class="album-grid" id="album-grid"></div>
+      <p class="empty-state" id="empty-state" hidden>검색 결과가 없어요. 다른 키워드로 찾아보세요.</p>
+    </section>
+
+    <section class="feature-banner" id="made-for-you">
+      <div class="feature-art"><span>✳</span><i></i><b></b></div>
+      <div class="feature-copy"><p class="eyebrow">MUSE ORIGINAL MIX</p><h2>당신의 취향을<br>닮은 플레이리스트</h2><p>좋아하는 사운드를 모아, 오늘의 믹스를 만들었어요.</p><button class="light-button" data-track="0">지금 듣기 <span>▶</span></button></div>
+      <span class="feature-orbit orbit-one"></span><span class="feature-orbit orbit-two"></span>
+    </section>
+    <footer>나만의 리듬을 찾아보세요. <span>MADE FOR THE MOMENT · MUSE</span></footer>
+  </main>
+
+  <section class="player" aria-label="음악 플레이어">
+    <div class="now-playing"><div class="mini-cover cover-1" id="now-cover">☀</div><div class="track-info"><strong id="now-title">Sunlit Window</strong><span id="now-artist">Mina Sol · 오늘의 믹스</span></div><button class="like-button" aria-label="좋아요">♡</button></div>
+    <div class="playback"><div class="controls"><button class="control" aria-label="이전 곡">|◀</button><button class="main-play" id="play-toggle" aria-label="재생">▶</button><button class="control" aria-label="다음 곡">▶|</button></div><div class="timeline"><span id="elapsed">0:00</span><input id="progress" type="range" min="0" max="100" value="0" aria-label="재생 진행도"><span id="duration">3:42</span></div></div>
+    <div class="player-extra"><button class="control" aria-label="재생목록">☷</button><span>🔊</span><input type="range" min="0" max="100" value="68" aria-label="볼륨"></div>
+  </section>
+</body>
+</html>
