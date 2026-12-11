@@ -1,2 +1,9 @@
-# music-site
-A Spotify-inspired music discovery and playback UI
+# MUSE — 음악 발견과 플레이리스트
+
+Spotify에서 영감을 받은 반응형 음악 탐색 UI입니다. 검색과 장르 필터, 추천 트랙 선택, 좋아요 표시, 재생 컨트롤을 지원합니다.
+
+## 실행
+
+`index.html`을 브라우저에서 열면 바로 사용할 수 있습니다. 별도 빌드 도구나 의존성은 필요하지 않습니다.
+
+> 이 프로젝트는 프론트엔드 데모이며 실제 음원 스트리밍은 제공하지 않습니다.
